@@ -143,7 +143,7 @@ var site = Site{
 	Featured: Featured{
 		Name:    "Ask Mai",
 		Tagline: "An AI travel concierge that cannot invent a place",
-		Status:  "Working prototype",
+		Status:  "Working prototype · Dec 2026 – now",
 		LiveURL: "https://ask-mai.vercel.app",
 		Problem: "A general AI chatbot will happily recommend a restaurant that closed last year, or never " +
 			"existed. Tourists can't tell the difference.",
@@ -158,14 +158,18 @@ var site = Site{
 			{"$0.0005", "median AI cost per conversation"},
 		},
 		Points: []Point{
-			{"Measured, not guessed.", "97 test conversations graded automatically, including 6 prompt-injection " +
-				"attacks, all passed. Every prompt version is scored before release, at about $0.10 per full run."},
-			{"Plans that work in real life.", "Travel time, weather, opening hours and the buffer before a flight " +
-				"are checked by a plan validator before the tourist sees the plan, then drawn on a map."},
-			{"Costs under control.", "A monthly spending cap is checked before every AI call, plus rate limits " +
-				"and budget alerts."},
-			{"Released safely.", "All infrastructure in Terraform. Production deploys only through a manual " +
-				"workflow that needs CI to pass and ends with a smoke test. Lighthouse accessibility score 100."},
+			{"Evaluation.", "A 97-conversation test set with automated AI grading: 98% pass rate, 0 invented places, " +
+				"and all 6 prompt-injection cases passed. Every prompt version is measured, at about $0.10 per full run."},
+			{"Planning tools.", "Travel time, weather, opening hours and the buffer before a flight are checked by a " +
+				"plan validator before the tourist sees the plan, then drawn on a map (PostGIS, MapLibre)."},
+			{"Cost and safety.", "A monthly spending cap enforced before every AI call, rate limits, budget alerts, " +
+				"and error reports with personal data removed. Median AI cost is $0.0005 per conversation."},
+			{"Deployment.", "Production infrastructure is defined in Terraform with remote state in HCP Terraform: " +
+				"Vercel, Neon Postgres, Upstash Redis and generated secrets, with the database protected from deletion. " +
+				"Production deploys only from a manual GitHub Actions workflow that requires CI to pass first and " +
+				"ends with a smoke test."},
+			{"Quality.", "319 unit, 129 integration and 108 end-to-end tests run in CI on every pull request. " +
+				"Lighthouse accessibility score: 100."},
 		},
 		BrokeText: "I added wheelchair and family filters. When nothing nearby matched, the model kept widening " +
 			"the search, again and again. The eval suite caught it: only 3 of 6 cases passed. Now an empty result " +
