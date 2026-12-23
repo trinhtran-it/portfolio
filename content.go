@@ -142,7 +142,7 @@ var site = Site{
 	},
 	Featured: Featured{
 		Name:    "Ask Mai",
-		Tagline: "An AI travel concierge that cannot invent a place",
+		Tagline: "AI travel concierge for tourists",
 		Status:  "Working prototype · Dec 2026 – now",
 		LiveURL: "https://ask-mai.vercel.app",
 		Problem: "A general AI chatbot will happily recommend a restaurant that closed last year, or never " +
