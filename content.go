@@ -62,6 +62,8 @@ type Project struct {
 
 type Site struct {
 	Name        string
+	SiteURL     string // public address, ending in /; link previews need absolute URLs
+	OGImage     string // link preview card, 1200x630
 	Title       string
 	Description string // meta description and social preview
 	// The headline is three parts; the middle one gets the gradient.
@@ -88,8 +90,10 @@ type Site struct {
 }
 
 var site = Site{
-	Name:  "Trinh Tran",
-	Title: "Senior Software Engineer: backend and full-stack, Node.js and TypeScript",
+	Name:    "Trinh Tran",
+	SiteURL: "https://trinhtran-it.github.io/portfolio/",
+	OGImage: "static/img/og-card.jpg",
+	Title:   "Senior Software Engineer: backend and full-stack, Node.js and TypeScript",
 	Description: "Trinh Tran, senior software engineer in Ho Chi Minh City. Booking and marketplace " +
 		"backends, payments, event-driven microservices and grounded AI features.",
 	HeadlineStart: "I build backends for ",

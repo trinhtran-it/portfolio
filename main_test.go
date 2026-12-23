@@ -52,6 +52,21 @@ func TestStylesheetURLChangesWithContent(t *testing.T) {
 	}
 }
 
+func TestLinkPreviewAndIcons(t *testing.T) {
+	body := string(mustPage(t))
+	if !strings.Contains(body, `<meta property="og:image" content="https://`) {
+		t.Error("og:image must be an absolute https URL, or link previews show no picture")
+	}
+	if !strings.HasSuffix(site.SiteURL, "/") {
+		t.Error("SiteURL must end in /")
+	}
+	for _, f := range []string{site.OGImage, "static/favicon.ico", "static/favicon.svg", "static/apple-touch-icon.png"} {
+		if _, err := staticFS.ReadFile(f); err != nil {
+			t.Errorf("%s not embedded: %v", f, err)
+		}
+	}
+}
+
 func TestEmptyLinksAreHidden(t *testing.T) {
 	s := site
 	s.Email = ""
