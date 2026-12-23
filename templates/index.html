@@ -45,7 +45,11 @@
   <div class="aurora" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <p class="pill"><span class="dot" aria-hidden="true"></span><span class="pill-long">{{.Availability}} · {{.Location}}</span><span class="pill-short">{{.AvailShort}}</span></p>
+      <div class="identity">
+        {{with .Avatar}}<img class="avatar" src="{{asset .}}" alt="Photo of {{$.Name}}" width="72" height="72">{{end}}
+        <div class="who"><strong>{{.Name}}</strong><span>Senior Software Engineer</span></div>
+        <p class="pill"><span class="dot" aria-hidden="true"></span><span class="pill-long">{{.Availability}} · {{.Location}}</span><span class="pill-short">{{.AvailShort}}</span></p>
+      </div>
       <h1>{{.HeadlineStart}}<em>{{.HeadlineGlow}}</em>{{.HeadlineEnd}}</h1>
       <p class="lede">{{.Intro}}</p>
       <div class="actions">

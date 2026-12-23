@@ -62,6 +62,7 @@ type Project struct {
 
 type Site struct {
 	Name        string
+	Avatar      string // round photo in the hero; empty hides it
 	SiteURL     string // public address, ending in /; link previews need absolute URLs
 	OGImage     string // link preview card, 1200x630
 	Title       string
@@ -91,6 +92,7 @@ type Site struct {
 
 var site = Site{
 	Name:    "Trinh Tran",
+	Avatar:  "static/img/avatar.jpg",
 	SiteURL: "https://trinhtran-it.github.io/portfolio/",
 	OGImage: "static/img/og-card.jpg",
 	Title:   "Senior Software Engineer: backend and full-stack, Node.js and TypeScript",
@@ -112,7 +114,7 @@ var site = Site{
 	Location:     "Ho Chi Minh City, Vietnam · UTC+7",
 	Availability: "Open to full-time roles and contract work from January 2027",
 	AvailShort:   "Open to work from Jan 2027 · HCMC, UTC+7",
-	Email:        "", // TODO: add the address you want public; the email button is hidden while empty
+	Email:        "trinhttd.it@gmail.com",
 	CVURL:        "", // TODO: e.g. static/TrinhTran_CV_public.pdf (a version without the phone number)
 	Profiles: []Link{
 		{"GitHub", "https://github.com/trinhtran-it"},
