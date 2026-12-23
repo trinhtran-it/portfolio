@@ -1,0 +1,205 @@
+package main
+
+// All page text lives here. Edit, then restart the server (or re-run -export).
+// Leave a URL empty to hide its link or button.
+
+type Link struct {
+	Label string
+	URL   string
+}
+
+type Service struct {
+	Title string
+	Body  string
+}
+
+type Stat struct {
+	Value string
+	Label string
+}
+
+type Point struct {
+	Lead string // bold opening, may be empty
+	Body string
+}
+
+type Shot struct {
+	Src     string
+	Alt     string
+	Caption string
+	Width   int
+	Height  int
+}
+
+type Featured struct {
+	Name      string
+	Tagline   string
+	Status    string
+	LiveURL   string
+	Problem   string
+	Built     string
+	Stats     []Stat
+	Points    []Point
+	BrokeText string
+	Shots     []Shot
+	Stack     []string
+}
+
+type Job struct {
+	Role    string
+	Period  string
+	Summary string
+	Points  []Point
+}
+
+type Project struct {
+	Name    string
+	Tagline string
+	Body    string
+	Stack   []string
+	Links   []Link
+}
+
+type Site struct {
+	Name         string
+	Title        string
+	Description  string // meta description and social preview
+	Headline     string
+	Intro        string
+	Location     string
+	Availability string
+	Email        string
+	CVURL        string
+	Profiles     []Link
+	Services     []Service
+	Featured     Featured
+	Jobs         []Job
+	Earlier      string
+	Projects     []Project
+	HowIWork     []string
+	ContactLine  string
+}
+
+var site = Site{
+	Name:  "Trinh Tran",
+	Title: "Senior Software Engineer: backend and full-stack, Node.js and TypeScript",
+	Description: "Trinh Tran, senior software engineer in Ho Chi Minh City. Booking and marketplace " +
+		"backends, payments, event-driven microservices and grounded AI features.",
+	Headline: "I build the backend of booking and marketplace products.",
+	Intro: "Payments, event-driven microservices, and AI features that give answers people can trust. " +
+		"10+ years of experience, including 7 years as a founding engineer on a production booking platform.",
+	Location:     "Ho Chi Minh City, Vietnam · UTC+7",
+	Availability: "Open to full-time roles and contract work from January 2027",
+	Email:        "", // TODO: add the address you want public; the email button is hidden while empty
+	CVURL:        "", // TODO: e.g. static/TrinhTran_CV_public.pdf (a version without the phone number)
+	Profiles: []Link{
+		{"GitHub", "https://github.com/trinhtran-it"},
+		{"LinkedIn", "https://www.linkedin.com/in/trinh-tran-aaa2122a8"},
+		{"Upwork", ""}, // TODO: your Upwork profile URL
+	},
+	Services: []Service{
+		{"Backend and microservices",
+			"Node.js services (AdonisJS, NestJS) talking over RabbitMQ events and RPC, on MongoDB, MySQL, " +
+				"PostgreSQL and Redis. Design documents and cross-service impact review before release."},
+		{"Payments you can trust",
+			"Stripe, GMO-PG and Veritrans integrations, and payout services. Idempotent and safe to retry, " +
+				"so a timeout never charges or pays someone twice."},
+		{"AI features in your product",
+			"Claude API agents with tool use, answers built from your own data, an eval suite that measures " +
+				"every prompt change, and spending caps that keep costs predictable."},
+		{"Full-stack delivery",
+			"React and Next.js frontends, AWS and Vercel, Terraform, CI/CD on GitHub Actions, " +
+				"and tests at every level."},
+	},
+	Featured: Featured{
+		Name:    "Ask Mai",
+		Tagline: "An AI travel concierge that cannot invent a place",
+		Status:  "Working prototype",
+		LiveURL: "https://ask-mai.vercel.app",
+		Problem: "A general AI chatbot will happily recommend a restaurant that closed last year, or never " +
+			"existed. Tourists can't tell the difference.",
+		Built: "A chat guide in five languages (English, Korean, Chinese, Japanese and Russian) that helps " +
+			"tourists in Ho Chi Minh City plan their days, using only places someone has checked in person. " +
+			"The AI looks places up with tools, and every place card and timed plan is built from database " +
+			"records, so the model cannot invent a place.",
+		Stats: []Stat{
+			{"98%", "pass rate on a 97-conversation eval set"},
+			{"0", "invented places in evaluation"},
+			{"556", "tests in CI on every pull request"},
+			{"$0.0005", "median AI cost per conversation"},
+		},
+		Points: []Point{
+			{"Measured, not guessed.", "97 test conversations graded automatically, including 6 prompt-injection " +
+				"attacks, all passed. Every prompt version is scored before release, at about $0.10 per full run."},
+			{"Plans that work in real life.", "Travel time, weather, opening hours and the buffer before a flight " +
+				"are checked by a plan validator before the tourist sees the plan, then drawn on a map."},
+			{"Costs under control.", "A monthly spending cap is checked before every AI call, plus rate limits " +
+				"and budget alerts."},
+			{"Released safely.", "All infrastructure in Terraform. Production deploys only through a manual " +
+				"workflow that needs CI to pass and ends with a smoke test. Lighthouse accessibility score 100."},
+		},
+		BrokeText: "I added wheelchair and family filters. When nothing nearby matched, the model kept widening " +
+			"the search, again and again. The eval suite caught it: only 3 of 6 cases passed. Now an empty result " +
+			"lists nearby categories that do match, or tells the model not to search again, and it answers after " +
+			"one or two searches.",
+		Shots: []Shot{
+			{"static/img/askmai-answer.jpg", "Ask Mai chat answering with place cards from checked places",
+				"Answers come from checked places only", 900, 1280},
+			{"static/img/askmai-plan.jpg", "A timed day plan with stops drawn on a map",
+				"A timed plan, validated and drawn on a map", 900, 1055},
+		},
+		Stack: []string{"Next.js", "TypeScript", "Claude API (tool use)", "PostgreSQL / PostGIS", "Drizzle",
+			"Redis", "Terraform", "Vercel", "Vitest", "Playwright", "GitHub Actions"},
+	},
+	Jobs: []Job{
+		{
+			Role:   "Founding engineer, C2C booking platform for the Japanese market",
+			Period: "2019 – 2026",
+			Summary: "Customers book a licensed professional to come to their home, on iOS, Android and web. " +
+				"I worked on it from the first commit to a production system of 10+ microservices, in a team of 8–10.",
+			Points: []Point{
+				{"Search from minutes to seconds.", "Redesigned how provider availability is stored, so provider " +
+					"search went from several minutes to a few seconds."},
+				{"Payments and payouts.", "Integrated three payment gateways and built the payout service, " +
+					"with a focus on correctness and safe retries."},
+				{"Event-driven backend.", "Accounts, bookings, matching, reviews and notifications as Node.js " +
+					"services over RabbitMQ, with scheduled jobs on AWS Lambda."},
+				{"Technical lead when needed.", "Requirements analysis, design documents, and cross-service " +
+					"impact review before each release."},
+				{"Quality.", "Unit test coverage above 80%; load testing with k6."},
+			},
+		},
+	},
+	Earlier: "Full-stack developer at Designveloper (2018–2019, Node.js and React on a document-editing web app) " +
+		"and Rakumo Vietnam (2015–2018, websites and backend systems for Japanese clients).",
+	Projects: []Project{
+		{
+			Name:    "slotd",
+			Tagline: "Booking engine in Go",
+			Body: "1,000 concurrent requests for one time slot give exactly one winner, verified 20 times under " +
+				"Go's race detector. Transactional outbox to NATS JetStream, idempotency keys, and a job queue " +
+				"where every job finishes even if a worker is killed. 3,351 requests/s at 26 ms p95.",
+			Stack: []string{"Go", "PostgreSQL", "NATS JetStream", "OpenTelemetry", "k6"},
+			Links: []Link{{"Code on GitHub", "https://github.com/trinhtran-it/slotd"}},
+		},
+		{
+			Name:    "oss-pulse",
+			Tagline: "Daily data pipeline for GitHub activity",
+			Body: "Loads 30M events a month through Spark, BigQuery and dbt, orchestrated by Airflow, with all " +
+				"infrastructure in Terraform. Partitioning cut query scan size by 99.7%; a full month costs " +
+				"about $2 to run.",
+			Stack: []string{"Python", "GCP", "Spark", "dbt", "Airflow", "Terraform"},
+			Links: []Link{
+				{"Code on GitHub", "https://github.com/trinhtran-it/oss-pulse"},
+				{"Live dashboard", ""}, // TODO: Looker Studio link
+			},
+		},
+	},
+	HowIWork: []string{
+		"I own features end to end: requirements, design document, code, tests, release.",
+		"I write things down. Clear written updates and design notes, so you always know where the work stands across time zones.",
+		"I use Claude Code every day, with project rules and review, to ship faster without lowering quality.",
+		"Based in UTC+7, with a few hours of overlap with Europe or the US evening.",
+	},
+	ContactLine: "Looking for a senior engineer for your backend, payments or AI feature?",
+}

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Name}} · {{.Title}}</title>
+<meta name="description" content="{{.Description}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{.Name}} · Senior Software Engineer">
+<meta property="og:description" content="{{.Description}}">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="static/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top">{{.Name}}</a>
+    <nav aria-label="Sections">
+      <a href="#ask-mai">Ask Mai</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">{{.Name}} · {{.Title}}</p>
+    <h1>{{.Headline}}</h1>
+    <p class="lede">{{.Intro}}</p>
+    <ul class="meta">
+      <li>{{.Location}}</li>
+      <li class="available"><span class="dot" aria-hidden="true"></span>{{.Availability}}</li>
+    </ul>
+    <div class="actions">
+      {{with .Featured.LiveURL}}<a class="btn btn-primary" href="{{.}}" rel="noopener">See Ask Mai live <span aria-hidden="true">→</span></a>{{end}}
+      {{with .CVURL}}<a class="btn" href="{{.}}">Download CV</a>{{end}}
+      {{with .Email}}<a class="btn" href="mailto:{{.}}">Email me</a>{{end}}
+    </div>
+    <ul class="profiles">
+      {{range .Profiles}}{{if .URL}}<li><a href="{{.URL}}" rel="noopener me">{{.Label}}</a></li>{{end}}{{end}}
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="services-h">
+  <div class="wrap">
+    <h2 id="services-h" class="section-title">What I can do for you</h2>
+    <div class="services">
+      {{range .Services}}
+      <article class="service">
+        <h3>{{.Title}}</h3>
+        <p>{{.Body}}</p>
+      </article>
+      {{end}}
+    </div>
+  </div>
+</section>
+
+{{with .Featured}}
+<section class="section featured" id="ask-mai" aria-labelledby="featured-h">
+  <div class="wrap">
+    <p class="kicker">Featured project · {{.Status}}</p>
+    <h2 id="featured-h" class="featured-title">{{.Name}}: {{.Tagline}}</h2>
+
+    <div class="featured-grid">
+      <div class="featured-text">
+        <h3>The problem</h3>
+        <p>{{.Problem}}</p>
+        <h3>What I built</h3>
+        <p>{{.Built}}</p>
+        {{with .LiveURL}}<p><a class="textlink" href="{{.}}" rel="noopener">Try it at {{.}} <span aria-hidden="true">→</span></a></p>{{end}}
+      </div>
+      {{with index .Shots 0}}
+      <figure class="shot shot-lead">
+        <img src="{{.Src}}" alt="{{.Alt}}" width="{{.Width}}" height="{{.Height}}" loading="lazy" decoding="async">
+        <figcaption>{{.Caption}}</figcaption>
+      </figure>
+      {{end}}
+    </div>
+
+    <dl class="stats">
+      {{range .Stats}}
+      <div class="stat"><dt>{{.Label}}</dt><dd>{{.Value}}</dd></div>
+      {{end}}
+    </dl>
+
+    <div class="featured-grid featured-grid-rev">
+      <div class="featured-text">
+        <h3>How it holds up</h3>
+        <ul class="points">
+          {{range .Points}}<li><strong>{{.Lead}}</strong> {{.Body}}</li>{{end}}
+        </ul>
+        <div class="callout">
+          <h3>What broke, and how I fixed it</h3>
+          <p>{{.BrokeText}}</p>
+        </div>
+      </div>
+      {{if gt (len .Shots) 1}}{{with index .Shots 1}}
+      <figure class="shot">
+        <img src="{{.Src}}" alt="{{.Alt}}" width="{{.Width}}" height="{{.Height}}" loading="lazy" decoding="async">
+        <figcaption>{{.Caption}}</figcaption>
+      </figure>
+      {{end}}{{end}}
+    </div>
+
+    <ul class="chips" aria-label="Ask Mai tech stack">
+      {{range .Stack}}<li>{{.}}</li>{{end}}
+    </ul>
+  </div>
+</section>
+{{end}}
+
+<section class="section" id="experience" aria-labelledby="exp-h">
+  <div class="wrap narrow">
+    <h2 id="exp-h" class="section-title">Production experience</h2>
+    {{range .Jobs}}
+    <article class="job">
+      <header class="job-head">
+        <h3>{{.Role}}</h3>
+        <p class="period">{{.Period}}</p>
+      </header>
+      <p>{{.Summary}}</p>
+      <ul class="points">
+        {{range .Points}}<li><strong>{{.Lead}}</strong> {{.Body}}</li>{{end}}
+      </ul>
+    </article>
+    {{end}}
+    {{with .Earlier}}<p class="earlier"><strong>Earlier:</strong> {{.}}</p>{{end}}
+  </div>
+</section>
+
+<section class="section" id="projects" aria-labelledby="proj-h">
+  <div class="wrap">
+    <h2 id="proj-h" class="section-title">More projects</h2>
+    <div class="projects">
+      {{range .Projects}}
+      <article class="project">
+        <h3>{{.Name}} <span class="tagline">{{.Tagline}}</span></h3>
+        <p>{{.Body}}</p>
+        <ul class="chips small" aria-label="{{.Name}} tech stack">{{range .Stack}}<li>{{.}}</li>{{end}}</ul>
+        <p class="project-links">{{range .Links}}{{if .URL}}<a class="textlink" href="{{.URL}}" rel="noopener">{{.Label}} <span aria-hidden="true">→</span></a>{{end}}{{end}}</p>
+      </article>
+      {{end}}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="how-h">
+  <div class="wrap narrow">
+    <h2 id="how-h" class="section-title">How I work</h2>
+    <ul class="how">
+      {{range .HowIWork}}<li>{{.}}</li>{{end}}
+    </ul>
+  </div>
+</section>
+
+<section class="section contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap narrow">
+    <h2 id="contact-h">{{.ContactLine}}</h2>
+    <div class="actions">
+      {{with .Email}}<a class="btn btn-primary" href="mailto:{{.}}">Email me</a>{{end}}
+      {{range .Profiles}}{{if .URL}}<a class="btn" href="{{.URL}}" rel="noopener">{{.Label}}</a>{{end}}{{end}}
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">© {{year}} {{.Name}} · Built in Go, no JavaScript</div>
+</footer>
+</body>
+</html>
