@@ -7,7 +7,9 @@ package main
 import (
 	"bytes"
 	"context"
+	"crypto/sha256"
 	"embed"
+	"encoding/hex"
 	"errors"
 	"flag"
 	"fmt"
@@ -75,7 +77,8 @@ func main() {
 // renderPage renders the page once: the content is fixed, so every request gets the same bytes.
 func renderPage(s Site) ([]byte, error) {
 	tmpl, err := template.New("index.html").Funcs(template.FuncMap{
-		"year": func() int { return time.Now().Year() },
+		"year":  func() int { return time.Now().Year() },
+		"asset": assetURL,
 	}).ParseFS(templateFS, "templates/index.html")
 	if err != nil {
 		return nil, err
@@ -85,6 +88,17 @@ func renderPage(s Site) ([]byte, error) {
 		return nil, err
 	}
 	return buf.Bytes(), nil
+}
+
+// assetURL adds a content hash to a static file's URL, so a browser that cached an older
+// version (GitHub Pages caches for 10 minutes) fetches the new one as soon as it changes.
+func assetURL(path string) (string, error) {
+	data, err := staticFS.ReadFile(path)
+	if err != nil {
+		return "", err
+	}
+	sum := sha256.Sum256(data)
+	return path + "?v=" + hex.EncodeToString(sum[:4]), nil
 }
 
 func newHandler(page []byte) http.Handler {

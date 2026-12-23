@@ -41,6 +41,17 @@ func TestHomePage(t *testing.T) {
 	}
 }
 
+func TestStylesheetURLChangesWithContent(t *testing.T) {
+	body := string(mustPage(t))
+	if !strings.Contains(body, `href="static/css/site.css?v=`) {
+		t.Fatal("stylesheet link has no version tag, so browsers can keep a stale copy")
+	}
+	h := newHandler(mustPage(t))
+	if rec := get(t, h, "/static/css/site.css?v=abc"); rec.Code != http.StatusOK {
+		t.Errorf("versioned stylesheet URL: status %d", rec.Code)
+	}
+}
+
 func TestEmptyLinksAreHidden(t *testing.T) {
 	s := site
 	s.Email = ""
