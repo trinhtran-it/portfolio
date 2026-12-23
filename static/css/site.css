@@ -101,8 +101,9 @@ ul { padding: 0; margin: 0; list-style: none; }
 @keyframes pulse { 50% { box-shadow: 0 0 2px #34d399; } }
 
 .hero h1 { font-size: clamp(42px, 6.4vw, 72px); line-height: 1.02; letter-spacing: -0.038em; font-weight: 800; text-wrap: balance; }
-/* Phones: size the headline to the screen so it breaks like desktop: "I build backends for / booking, payments / and AI products." */
-@media (max-width: 640px) { .hero h1 { font-size: min(calc((100vw - 40px) / 9.4), 52px); } }
+/* Stacked hero (phones and tablets): size the headline to the screen width so it fills the space and breaks
+   like desktop: "I build backends for / booking, payments / and AI products." The widest line is about 9.4em. */
+@media (max-width: 1000px) { .hero h1 { font-size: min(calc((100vw - 40px) / 9.4), 72px); } }
 .hero h1 em, .grad {
   font-style: normal;
   background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
