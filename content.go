@@ -118,7 +118,7 @@ var site = Site{
 	CVURL:        "", // TODO: e.g. static/TrinhTran_CV_public.pdf (a version without the phone number)
 	Profiles: []Link{
 		{"GitHub", "https://github.com/trinhtran-it"},
-		{"LinkedIn", "https://www.linkedin.com/in/trinh-tran-aaa2122a8"},
+		{"LinkedIn", "https://www.linkedin.com/in/trinhtran-it"},
 		{"Upwork", "https://www.upwork.com/freelancers/~012d67ad17710e2883"},
 	},
 	Services: []Service{
