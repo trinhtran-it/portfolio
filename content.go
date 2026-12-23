@@ -104,7 +104,7 @@ var site = Site{
 	Description: "Trinh Tran, senior software engineer in Ho Chi Minh City. Booking and marketplace " +
 		"backends, payments, event-driven microservices and grounded AI features.",
 	HeadlineStart: "I build backends for ",
-	HeadlineGlow:  "booking, payments and AI",
+	HeadlineGlow:  "booking, payments and\u00a0AI", // non-breaking space keeps "and AI" together
 	HeadlineEnd:   " products.",
 	Intro: "Senior engineer, 10+ years. 7 of them as a founding engineer on a production booking platform: " +
 		"event-driven microservices, payments, and AI features that give answers people can trust.",
