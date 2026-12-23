@@ -81,6 +81,16 @@ func TestSEO(t *testing.T) {
 	}
 }
 
+func TestIcons(t *testing.T) {
+	body := string(mustPage(t))
+	if n := strings.Count(body, `<svg class="icon"`); n < 8 {
+		t.Errorf("found %d icons, want at least 8 (hero buttons, profile links, contact buttons)", n)
+	}
+	if icon("nope") != "" {
+		t.Error("unknown icon name should give no output")
+	}
+}
+
 func TestEmptyLinksAreHidden(t *testing.T) {
 	s := site
 	s.Email = ""

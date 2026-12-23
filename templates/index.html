@@ -56,15 +56,15 @@
       <p class="lede">{{.Intro}}</p>
       <div class="actions">
         {{with .Featured.LiveURL}}<a class="btn btn-primary" href="{{.}}" rel="noopener">See Ask Mai live <span aria-hidden="true">→</span></a>{{end}}
-        {{range .Profiles}}{{if and .URL (eq .Label "Upwork")}}<a class="btn" href="{{.URL}}" rel="noopener">Hire me on Upwork</a>{{end}}{{end}}
-        {{with .CVURL}}<a class="btn" href="{{asset .}}" download>Download CV</a>{{end}}
-        {{with .Email}}<a class="btn" href="mailto:{{.}}">Email me</a>{{end}}
+        {{range .Profiles}}{{if and .URL (eq .Label "Upwork")}}<a class="btn" href="{{.URL}}" rel="noopener">{{icon "upwork"}}Hire me on Upwork</a>{{end}}{{end}}
+        {{with .CVURL}}<a class="btn" href="{{asset .}}" download>{{icon "download"}}Download CV</a>{{end}}
+        {{with .Email}}<a class="btn" href="mailto:{{.}}">{{icon "email"}}Email me</a>{{end}}
       </div>
       <dl class="hero-stats">
         {{range .HeroStats}}<div><dt>{{.Label}}</dt><dd>{{.Value}}</dd></div>{{end}}
       </dl>
       <ul class="profiles">
-        {{range .Profiles}}{{if .URL}}<li><a href="{{.URL}}" rel="noopener me">{{.Label}}</a></li>{{end}}{{end}}
+        {{range .Profiles}}{{if .URL}}<li><a href="{{.URL}}" rel="noopener me">{{icon .Label}}{{.Label}}</a></li>{{end}}{{end}}
       </ul>
     </div>
     {{with .HeroShot}}
@@ -192,8 +192,8 @@
   <div class="wrap narrow">
     <h2 id="contact-h">{{.ContactLine}}</h2>
     <div class="actions">
-      {{with .Email}}<a class="btn btn-primary" href="mailto:{{.}}">Email me</a>{{end}}
-      {{range .Profiles}}{{if .URL}}<a class="btn" href="{{.URL}}" rel="noopener">{{.Label}}</a>{{end}}{{end}}
+      {{with .Email}}<a class="btn btn-primary" href="mailto:{{.}}">{{icon "email"}}Email me</a>{{end}}
+      {{range .Profiles}}{{if .URL}}<a class="btn" href="{{.URL}}" rel="noopener">{{icon .Label}}{{.Label}}</a>{{end}}{{end}}
     </div>
   </div>
 </section>

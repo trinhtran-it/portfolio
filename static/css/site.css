@@ -80,7 +80,7 @@ ul { padding: 0; margin: 0; list-style: none; }
 }
 @keyframes drift { to { transform: translate3d(3%, 5%, 0) scale(1.06); } }
 
-.hero-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 64px; align-items: center; }
+.hero-grid { display: grid; grid-template-columns: 1.45fr .55fr; gap: 56px; align-items: center; }
 .identity { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 18px; margin-bottom: 30px; }
 .avatar {
   flex: none; width: 72px; height: 72px; border-radius: 50%; object-fit: cover;
@@ -107,13 +107,15 @@ ul { padding: 0; margin: 0; list-style: none; }
 }
 .lede { font-size: clamp(18px, 2vw, 20px); color: var(--muted); max-width: 54ch; margin: 24px 0 0; }
 
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
-  padding: 13px 22px; border-radius: 999px; font-weight: 650; font-size: 16px; text-decoration: none;
+  padding: 12px 19px; border-radius: 999px; font-weight: 650; font-size: 15.5px; text-decoration: none;
   color: var(--ink); border: 1px solid var(--line-strong); background: rgba(255, 255, 255, .04);
   transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
 }
+.icon { width: 18px; height: 18px; flex: none; }
+.btn .icon { margin-left: -2px; }
 .btn:hover { transform: translateY(-2px); background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .3); }
 .btn-primary { background: var(--grad-btn); color: #06110f; border: 0; box-shadow: 0 10px 30px rgba(45, 212, 191, .3); }
 .btn-primary:hover { background: var(--grad-btn); box-shadow: 0 14px 40px rgba(45, 212, 191, .45); }
@@ -124,7 +126,8 @@ ul { padding: 0; margin: 0; list-style: none; }
 .hero-stats dt { font-size: 13.5px; color: var(--faint); }
 
 .profiles { display: flex; gap: 22px; margin-top: 30px; font-size: 14.5px; }
-.profiles a { color: var(--faint); text-decoration: none; transition: color .15s; }
+.profiles a { display: inline-flex; align-items: center; gap: 7px; color: var(--faint); text-decoration: none; transition: color .15s; }
+.profiles .icon { width: 16px; height: 16px; }
 .profiles a:hover { color: var(--ink); }
 
 .hero-visual { position: relative; justify-self: center; width: min(100%, 340px); }

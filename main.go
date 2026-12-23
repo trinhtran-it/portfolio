@@ -79,6 +79,7 @@ func renderPage(s Site) ([]byte, error) {
 	tmpl, err := template.New("index.html").Funcs(template.FuncMap{
 		"year":  func() int { return time.Now().Year() },
 		"asset": assetURL,
+		"icon":  icon,
 	}).ParseFS(templateFS, "templates/index.html")
 	if err != nil {
 		return nil, err
