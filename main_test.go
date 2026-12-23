@@ -67,6 +67,20 @@ func TestLinkPreviewAndIcons(t *testing.T) {
 	}
 }
 
+func TestSEO(t *testing.T) {
+	body := string(mustPage(t))
+	if !strings.Contains(body, `<script type="application/ld+json">{"@context":"https://schema.org"`) {
+		t.Error("Person structured data missing or escaped")
+	}
+	h := newHandler(mustPage(t))
+	if rec := get(t, h, "/sitemap.xml"); rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "<loc>"+site.SiteURL+"</loc>") {
+		t.Errorf("sitemap: status %d body %q", rec.Code, rec.Body.String())
+	}
+	if rec := get(t, h, "/robots.txt"); rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "Sitemap: "+site.SiteURL+"sitemap.xml") {
+		t.Errorf("robots.txt: status %d", rec.Code)
+	}
+}
+
 func TestEmptyLinksAreHidden(t *testing.T) {
 	s := site
 	s.Email = ""
@@ -109,7 +123,7 @@ func TestExport(t *testing.T) {
 	if err := exportSite(dir, mustPage(t)); err != nil {
 		t.Fatal(err)
 	}
-	for _, f := range []string{"index.html", "static/css/site.css", "static/img/askmai-answer.jpg"} {
+	for _, f := range []string{"index.html", "sitemap.xml", "robots.txt", "static/css/site.css", "static/img/askmai-answer.jpg"} {
 		if _, err := os.Stat(filepath.Join(dir, f)); err != nil {
 			t.Errorf("export is missing %s", f)
 		}

@@ -62,9 +62,11 @@ type Project struct {
 
 type Site struct {
 	Name        string
-	Avatar      string // round photo in the hero; empty hides it
-	SiteURL     string // public address, ending in /; link previews need absolute URLs
-	OGImage     string // link preview card, 1200x630
+	FullName    string   // full Vietnamese name, for search engines
+	KnowsAbout  []string // skills for search engines (structured data)
+	Avatar      string   // round photo in the hero; empty hides it
+	SiteURL     string   // public address, ending in /; link previews need absolute URLs
+	OGImage     string   // link preview card, 1200x630
 	Title       string
 	Description string // meta description and social preview
 	// The headline is three parts; the middle one gets the gradient.
@@ -91,7 +93,10 @@ type Site struct {
 }
 
 var site = Site{
-	Name:    "Trinh Tran",
+	Name:     "Trinh Tran",
+	FullName: "Trần Thị Diễm Trinh",
+	KnowsAbout: []string{"Node.js", "TypeScript", "Microservices", "RabbitMQ", "Payment integration", "Stripe",
+		"Claude API", "AI agents", "LLM evaluation", "PostgreSQL", "MongoDB", "Go", "Next.js", "AWS", "Terraform"},
 	Avatar:  "static/img/avatar.jpg",
 	SiteURL: "https://trinhtran-it.github.io/portfolio/",
 	OGImage: "static/img/og-card.jpg",
