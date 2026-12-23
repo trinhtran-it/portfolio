@@ -95,7 +95,7 @@ var site = Site{
 	Profiles: []Link{
 		{"GitHub", "https://github.com/trinhtran-it"},
 		{"LinkedIn", "https://www.linkedin.com/in/trinh-tran-aaa2122a8"},
-		{"Upwork", ""}, // TODO: your Upwork profile URL
+		{"Upwork", "https://www.upwork.com/freelancers/~012d67ad17710e2883"},
 	},
 	Services: []Service{
 		{"Backend and microservices",
