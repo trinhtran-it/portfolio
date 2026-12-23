@@ -74,6 +74,7 @@ type Site struct {
 	HeroBadge     Stat // floating card over the phone
 	Location      string
 	Availability  string
+	AvailShort    string // shown instead of Availability and Location on phones
 	Email         string
 	CVURL         string
 	Profiles      []Link
@@ -106,6 +107,7 @@ var site = Site{
 	HeroBadge:    Stat{"0", "invented places in 97 test chats"},
 	Location:     "Ho Chi Minh City, Vietnam · UTC+7",
 	Availability: "Open to full-time roles and contract work from January 2027",
+	AvailShort:   "Open to work from Jan 2027 · HCMC, UTC+7",
 	Email:        "", // TODO: add the address you want public; the email button is hidden while empty
 	CVURL:        "", // TODO: e.g. static/TrinhTran_CV_public.pdf (a version without the phone number)
 	Profiles: []Link{
