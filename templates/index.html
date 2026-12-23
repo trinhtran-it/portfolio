@@ -8,7 +8,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{.Name}} · Senior Software Engineer">
 <meta property="og:description" content="{{.Description}}">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07090d">
 <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="static/css/site.css">
 </head>
@@ -30,22 +31,31 @@
 <main id="main">
 
 <section class="hero" id="top">
-  <div class="wrap">
-    <p class="eyebrow">{{.Name}} · {{.Title}}</p>
-    <h1>{{.Headline}}</h1>
-    <p class="lede">{{.Intro}}</p>
-    <ul class="meta">
-      <li>{{.Location}}</li>
-      <li class="available"><span class="dot" aria-hidden="true"></span>{{.Availability}}</li>
-    </ul>
-    <div class="actions">
-      {{with .Featured.LiveURL}}<a class="btn btn-primary" href="{{.}}" rel="noopener">See Ask Mai live <span aria-hidden="true">→</span></a>{{end}}
-      {{with .CVURL}}<a class="btn" href="{{.}}">Download CV</a>{{end}}
-      {{with .Email}}<a class="btn" href="mailto:{{.}}">Email me</a>{{end}}
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="pill"><span class="dot" aria-hidden="true"></span>{{.Availability}} · {{.Location}}</p>
+      <h1>{{.HeadlineStart}}<em>{{.HeadlineGlow}}</em>{{.HeadlineEnd}}</h1>
+      <p class="lede">{{.Intro}}</p>
+      <div class="actions">
+        {{with .Featured.LiveURL}}<a class="btn btn-primary" href="{{.}}" rel="noopener">See Ask Mai live <span aria-hidden="true">→</span></a>{{end}}
+        {{range .Profiles}}{{if and .URL (eq .Label "Upwork")}}<a class="btn" href="{{.URL}}" rel="noopener">Hire me on Upwork</a>{{end}}{{end}}
+        {{with .CVURL}}<a class="btn" href="{{.}}">Download CV</a>{{end}}
+        {{with .Email}}<a class="btn" href="mailto:{{.}}">Email me</a>{{end}}
+      </div>
+      <dl class="hero-stats">
+        {{range .HeroStats}}<div><dt>{{.Label}}</dt><dd>{{.Value}}</dd></div>{{end}}
+      </dl>
+      <ul class="profiles">
+        {{range .Profiles}}{{if .URL}}<li><a href="{{.URL}}" rel="noopener me">{{.Label}}</a></li>{{end}}{{end}}
+      </ul>
     </div>
-    <ul class="profiles">
-      {{range .Profiles}}{{if .URL}}<li><a href="{{.URL}}" rel="noopener me">{{.Label}}</a></li>{{end}}{{end}}
-    </ul>
+    {{with .HeroShot}}
+    <div class="hero-visual">
+      <div class="phone"><img src="{{.Src}}" alt="{{.Alt}}" width="{{.Width}}" height="{{.Height}}" fetchpriority="high" decoding="async"></div>
+      {{with $.HeroBadge}}<p class="badge"><strong>{{.Value}}</strong>{{.Label}}</p>{{end}}
+    </div>
+    {{end}}
   </div>
 </section>
 

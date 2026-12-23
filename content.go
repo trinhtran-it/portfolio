@@ -61,23 +61,29 @@ type Project struct {
 }
 
 type Site struct {
-	Name         string
-	Title        string
-	Description  string // meta description and social preview
-	Headline     string
-	Intro        string
-	Location     string
-	Availability string
-	Email        string
-	CVURL        string
-	Profiles     []Link
-	Services     []Service
-	Featured     Featured
-	Jobs         []Job
-	Earlier      string
-	Projects     []Project
-	HowIWork     []string
-	ContactLine  string
+	Name        string
+	Title       string
+	Description string // meta description and social preview
+	// The headline is three parts; the middle one gets the gradient.
+	HeadlineStart string
+	HeadlineGlow  string
+	HeadlineEnd   string
+	Intro         string
+	HeroStats     []Stat
+	HeroShot      Shot
+	HeroBadge     Stat // floating card over the phone
+	Location      string
+	Availability  string
+	Email         string
+	CVURL         string
+	Profiles      []Link
+	Services      []Service
+	Featured      Featured
+	Jobs          []Job
+	Earlier       string
+	Projects      []Project
+	HowIWork      []string
+	ContactLine   string
 }
 
 var site = Site{
@@ -85,9 +91,19 @@ var site = Site{
 	Title: "Senior Software Engineer: backend and full-stack, Node.js and TypeScript",
 	Description: "Trinh Tran, senior software engineer in Ho Chi Minh City. Booking and marketplace " +
 		"backends, payments, event-driven microservices and grounded AI features.",
-	Headline: "I build the backend of booking and marketplace products.",
-	Intro: "Payments, event-driven microservices, and AI features that give answers people can trust. " +
-		"10+ years of experience, including 7 years as a founding engineer on a production booking platform.",
+	HeadlineStart: "I build backends for ",
+	HeadlineGlow:  "booking, payments and AI",
+	HeadlineEnd:   " products.",
+	Intro: "Senior engineer, 10+ years. 7 of them as a founding engineer on a production booking platform: " +
+		"event-driven microservices, payments, and AI features that give answers people can trust.",
+	HeroStats: []Stat{
+		{"10+ yrs", "building products"},
+		{"98%", "AI eval pass rate"},
+		{"min → sec", "search speed-up"},
+	},
+	HeroShot: Shot{"static/img/askmai-answer.jpg", "Ask Mai answering a tourist with place cards from checked places",
+		"", 900, 1280},
+	HeroBadge:    Stat{"0", "invented places in 97 test chats"},
 	Location:     "Ho Chi Minh City, Vietnam · UTC+7",
 	Availability: "Open to full-time roles and contract work from January 2027",
 	Email:        "", // TODO: add the address you want public; the email button is hidden while empty
@@ -143,8 +159,8 @@ var site = Site{
 			"lists nearby categories that do match, or tells the model not to search again, and it answers after " +
 			"one or two searches.",
 		Shots: []Shot{
-			{"static/img/askmai-answer.jpg", "Ask Mai chat answering with place cards from checked places",
-				"Answers come from checked places only", 900, 1280},
+			{"static/img/askmai-start.jpg", "Ask Mai start screen with suggested questions and quick plans",
+				"Ask in five languages, typed or spoken", 900, 1018},
 			{"static/img/askmai-plan.jpg", "A timed day plan with stops drawn on a map",
 				"A timed plan, validated and drawn on a map", 900, 1055},
 		},

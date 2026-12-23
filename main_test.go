@@ -31,7 +31,7 @@ func TestHomePage(t *testing.T) {
 		t.Fatalf("status %d", rec.Code)
 	}
 	body := rec.Body.String()
-	for _, want := range []string{site.Name, site.Headline, "Ask Mai", "98%", "slotd", "oss-pulse"} {
+	for _, want := range []string{site.Name, site.HeadlineGlow, "Ask Mai", "98%", "slotd", "oss-pulse"} {
 		if !strings.Contains(body, want) {
 			t.Errorf("page is missing %q", want)
 		}
@@ -71,7 +71,7 @@ func TestStaticAndUnknownPaths(t *testing.T) {
 }
 
 func TestImagesInContentExist(t *testing.T) {
-	for _, shot := range site.Featured.Shots {
+	for _, shot := range append([]Shot{site.HeroShot}, site.Featured.Shots...) {
 		if _, err := staticFS.ReadFile(shot.Src); err != nil {
 			t.Errorf("screenshot %s not embedded: %v", shot.Src, err)
 		}
