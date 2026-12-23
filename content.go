@@ -215,7 +215,7 @@ var site = Site{
 			Stack: []string{"Python", "GCP", "Spark", "dbt", "Airflow", "Terraform"},
 			Links: []Link{
 				{"Code on GitHub", "https://github.com/trinhtran-it/oss-pulse"},
-				{"Live dashboard", ""}, // TODO: Looker Studio link
+				{"Live dashboard", "https://datastudio.google.com/reporting/b792d5da-dff2-41cb-b080-cb675a64c5ca"},
 			},
 		},
 	},
