@@ -60,7 +60,7 @@ func TestLinkPreviewAndIcons(t *testing.T) {
 	if !strings.HasSuffix(site.SiteURL, "/") {
 		t.Error("SiteURL must end in /")
 	}
-	for _, f := range []string{site.OGImage, "static/favicon.ico", "static/favicon.svg", "static/apple-touch-icon.png"} {
+	for _, f := range []string{site.CVURL, site.OGImage, "static/favicon.ico", "static/favicon.svg", "static/apple-touch-icon.png"} {
 		if _, err := staticFS.ReadFile(f); err != nil {
 			t.Errorf("%s not embedded: %v", f, err)
 		}

@@ -55,7 +55,7 @@
       <div class="actions">
         {{with .Featured.LiveURL}}<a class="btn btn-primary" href="{{.}}" rel="noopener">See Ask Mai live <span aria-hidden="true">→</span></a>{{end}}
         {{range .Profiles}}{{if and .URL (eq .Label "Upwork")}}<a class="btn" href="{{.URL}}" rel="noopener">Hire me on Upwork</a>{{end}}{{end}}
-        {{with .CVURL}}<a class="btn" href="{{.}}">Download CV</a>{{end}}
+        {{with .CVURL}}<a class="btn" href="{{asset .}}" download>Download CV</a>{{end}}
         {{with .Email}}<a class="btn" href="mailto:{{.}}">Email me</a>{{end}}
       </div>
       <dl class="hero-stats">

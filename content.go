@@ -115,7 +115,7 @@ var site = Site{
 	Availability: "Open to full-time roles and contract work from January 2027",
 	AvailShort:   "Open to work from Jan 2027 · HCMC, UTC+7",
 	Email:        "trinhttd.it@gmail.com",
-	CVURL:        "", // TODO: e.g. static/TrinhTran_CV_public.pdf (a version without the phone number)
+	CVURL:        "static/Trinh_Tran_CV.pdf", // public version: no phone number
 	Profiles: []Link{
 		{"GitHub", "https://github.com/trinhtran-it"},
 		{"LinkedIn", "https://www.linkedin.com/in/trinh-tran-it"},
