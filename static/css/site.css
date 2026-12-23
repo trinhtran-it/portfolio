@@ -153,6 +153,10 @@ ul { padding: 0; margin: 0; list-style: none; }
   .hero .actions { gap: 8px; }
   .hero .btn { padding: 11px 15px; font-size: 14.5px; gap: 7px; }
   .hero .btn .icon { width: 16px; height: 16px; }
+  .hero .pill { font-size: 13.5px; padding: 6px 13px; gap: 9px; }
+}
+@media (min-width: 1001px) and (max-width: 1100px) {
+  .hero .pill { white-space: nowrap; }
 }
 /* Stack the hero (phone below the text) before the text column gets too narrow for the buttons */
 @media (max-width: 1000px) {
