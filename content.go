@@ -213,7 +213,10 @@ var site = Site{
 				"Go's race detector. Transactional outbox to NATS JetStream, idempotency keys, and a job queue " +
 				"where every job finishes even if a worker is killed. 3,351 requests/s at 26 ms p95.",
 			Stack: []string{"Go", "PostgreSQL", "NATS JetStream", "OpenTelemetry", "k6"},
-			Links: []Link{{"Code on GitHub", "https://github.com/trinhtran-it/slotd"}},
+			Links: []Link{
+				{"Code on GitHub", "https://github.com/trinhtran-it/slotd"},
+				{"Design notes", "https://github.com/trinhtran-it/slotd#design-notes"},
+			},
 		},
 		{
 			Name:    "oss-pulse",
