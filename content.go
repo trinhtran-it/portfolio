@@ -194,15 +194,16 @@ var site = Site{
 			Points: []Point{
 				{"Search from minutes to seconds.", "Redesigned how provider availability is stored, so provider " +
 					"search went from several minutes to a few seconds."},
-				{"Payments and payouts.", "Integrated three payment gateways and built the payout service, " +
-					"with a focus on correctness and safe retries."},
+				{"Payments.", "Integrated Stripe, GMO-PG and Veritrans, and built the therapist payout service as " +
+					"its own context, with idempotent, retry-safe processing so a payment or payout is never applied twice."},
 				{"Domain-driven design.", "Built and maintained services in a platform split into bounded contexts " +
 					"by business capability (accounts, bookings, matching, payments, payouts, reviews, notifications), " +
 					"each owning its own data and business rules. Contexts integrate through domain events over " +
 					"RabbitMQ (e.g. booking confirmed, cancelled, completed), with RPC only where an immediate answer " +
 					"is needed. Scheduled jobs run through AWS CloudWatch and Lambda."},
-				{"Technical lead when needed.", "Requirements analysis, design documents, and cross-service " +
-					"impact review before each release."},
+				{"Technical leadership.", "Act as Technical Project Lead when needed: analyse requirements with the " +
+					"business side, model the domain and write design documents (PlantUML), and review cross-service " +
+					"impact before release."},
 				{"Quality.", "Unit test coverage above 80%; load testing with k6."},
 			},
 		},
