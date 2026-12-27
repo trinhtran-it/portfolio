@@ -168,7 +168,7 @@
     <h2 id="proj-h" class="section-title">More projects</h2>
     <div class="projects">
       {{range .Projects}}
-      <article class="project">
+      <article class="project{{if .Shot}} has-shot{{end}}">
         {{with .Shot}}<img class="project-shot" src="{{asset .Src}}" alt="{{.Alt}}" width="{{.Width}}" height="{{.Height}}" loading="lazy" decoding="async">{{end}}
         <h3>{{.Name}} <span class="tagline">{{.Tagline}}</span></h3>
         <p>{{.Body}}</p>

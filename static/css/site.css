@@ -275,7 +275,8 @@ h3 { font-size: 18px; font-weight: 650; }
 .earlier strong { color: var(--ink); }
 
 /* Projects */
-.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 700px) { .projects { grid-template-columns: 1fr; } }
 .project {
   position: relative; display: flex; flex-direction: column; padding: 30px; overflow: hidden;
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
@@ -289,8 +290,18 @@ h3 { font-size: 18px; font-weight: 650; }
 .project:hover { transform: translateY(-4px); border-color: var(--line-strong); box-shadow: 0 24px 60px rgba(0, 0, 0, .4); }
 .project:hover::after { opacity: 1; }
 .project h3 { font-size: 23px; margin-bottom: 12px; }
-.project-shot { display: block; width: calc(100% + 60px); max-width: none; height: auto; margin: -30px -30px 24px; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 88%; border-bottom: 1px solid var(--line); }
+.project-shot { display: block; width: calc(100% + 60px); max-width: none; height: auto; margin: -30px -30px 24px; aspect-ratio: 2 / 1; object-fit: cover; border-bottom: 1px solid var(--line); }
 .tagline { display: block; font-size: 15px; font-weight: 500; color: var(--faint); margin-top: 4px; letter-spacing: 0; }
+/* A project with a picture takes a full row: picture on the left, text on the right */
+.project.has-shot { grid-column: 1 / -1; }
+@media (min-width: 861px) {
+  .project.has-shot { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 36px; }
+  .project.has-shot > * { grid-column: 2; }
+  .project.has-shot .project-shot {
+    grid-column: 1; grid-row: 1 / -1; width: calc(100% + 30px); height: calc(100% + 60px); margin: -30px 0 -30px -30px;
+    aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--line);
+  }
+}
 .project > p:first-of-type { color: var(--muted); font-size: 15.5px; }
 .project-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: auto 0 0; padding-top: 20px; position: relative; z-index: 1; }
 
