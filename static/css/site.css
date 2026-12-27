@@ -291,9 +291,9 @@ h3 { font-size: 18px; font-weight: 650; }
 .project h3 { font-size: 23px; margin-bottom: 12px; }
 .tagline { display: block; font-size: 15px; font-weight: 500; color: var(--faint); margin-top: 4px; letter-spacing: 0; }
 .project > p:first-of-type { color: var(--muted); font-size: 15.5px; }
-.project-links { display: flex; gap: 20px; margin: auto 0 0; padding-top: 20px; position: relative; z-index: 1; }
+.project-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: auto 0 0; padding-top: 20px; position: relative; z-index: 1; }
 
-.textlink { font-weight: 650; text-decoration: none; color: var(--teal-soft); }
+.textlink { font-weight: 650; text-decoration: none; color: var(--teal-soft); white-space: nowrap; }
 .textlink:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* How I work */

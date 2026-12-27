@@ -235,6 +235,18 @@ var site = Site{
 				{"Live dashboard", "https://datastudio.google.com/reporting/b792d5da-dff2-41cb-b080-cb675a64c5ca"},
 			},
 		},
+		{
+			Name:    "Tháng Bảy Đừng Trả Lời",
+			Tagline: "Folk-horror puzzle game for the web",
+			Body: "Five chapters and three endings, in Vietnamese and English, built without a game engine: the art " +
+				"is SVG drawn in code, lit by a WebGL2 renderer, and the sound is synthesised with Web Audio. Frame " +
+				"pacing cut the first room's CPU use from 84% to 29% in Chrome and from 134% to 22% in Safari. 158 " +
+				"unit tests, plus end-to-end runs that play all five chapters.",
+			Stack: []string{"TypeScript", "Vite", "SVG", "WebGL2", "Web Audio", "Vitest", "Playwright"},
+			Links: []Link{
+				{"Play on itch.io", "https://chin-it.itch.io/thang-bay-dung-tra-loi"},
+			},
+		},
 	},
 	HowIWork: []string{
 		"I own features end to end: requirements, design document, code, tests, release.",
