@@ -121,7 +121,13 @@ func TestStaticAndUnknownPaths(t *testing.T) {
 }
 
 func TestImagesInContentExist(t *testing.T) {
-	for _, shot := range append([]Shot{site.HeroShot}, site.Featured.Shots...) {
+	shots := append([]Shot{site.HeroShot}, site.Featured.Shots...)
+	for _, p := range site.Projects {
+		if p.Shot != nil {
+			shots = append(shots, *p.Shot)
+		}
+	}
+	for _, shot := range shots {
 		if _, err := staticFS.ReadFile(shot.Src); err != nil {
 			t.Errorf("screenshot %s not embedded: %v", shot.Src, err)
 		}

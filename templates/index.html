@@ -169,6 +169,7 @@
     <div class="projects">
       {{range .Projects}}
       <article class="project">
+        {{with .Shot}}<img class="project-shot" src="{{asset .Src}}" alt="{{.Alt}}" width="{{.Width}}" height="{{.Height}}" loading="lazy" decoding="async">{{end}}
         <h3>{{.Name}} <span class="tagline">{{.Tagline}}</span></h3>
         <p>{{.Body}}</p>
         <ul class="chips small" aria-label="{{.Name}} tech stack">{{range .Stack}}<li>{{.}}</li>{{end}}</ul>

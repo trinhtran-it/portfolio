@@ -58,6 +58,7 @@ type Project struct {
 	Body    string
 	Stack   []string
 	Links   []Link
+	Shot    *Shot // optional picture at the top of the card
 }
 
 type Site struct {
@@ -238,6 +239,8 @@ var site = Site{
 		{
 			Name:    "Tháng Bảy Đừng Trả Lời",
 			Tagline: "Folk-horror puzzle game for the web",
+			Shot: &Shot{Src: "static/img/thangbay-hand.jpg", Alt: "A game scene: a fire burning in a dark corridor, with three choices for the player",
+				Width: 960, Height: 540},
 			Body: "Five chapters and three endings, in Vietnamese and English, built without a game engine: the art " +
 				"is SVG drawn in code, lit by a WebGL2 renderer, and the sound is synthesised with Web Audio. Frame " +
 				"pacing cut the first room's CPU use from 84% to 29% in Chrome and from 134% to 22% in Safari. 158 " +
