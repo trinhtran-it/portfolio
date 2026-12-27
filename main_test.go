@@ -31,7 +31,7 @@ func TestHomePage(t *testing.T) {
 		t.Fatalf("status %d", rec.Code)
 	}
 	body := rec.Body.String()
-	for _, want := range []string{site.Name, site.HeadlineGlow, "Ask Mai", "98%", "slotd", "oss-pulse", "Tháng Bảy Đừng Trả Lời", "chin-it.itch.io/thang-bay-dung-tra-loi"} {
+	for _, want := range []string{site.Name, site.HeadlineGlow, "Ask Mai", "98%", "slotd", "oss-pulse", "Tháng Bảy Đừng Trả Lời", `href="#contact" rel="noopener">Demo on request`} {
 		if !strings.Contains(body, want) {
 			t.Errorf("page is missing %q", want)
 		}

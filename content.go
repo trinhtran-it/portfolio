@@ -247,7 +247,7 @@ var site = Site{
 				"unit tests, plus end-to-end runs that play all five chapters.",
 			Stack: []string{"TypeScript", "Vite", "SVG", "WebGL2", "Web Audio", "Vitest", "Playwright"},
 			Links: []Link{
-				{"Play on itch.io", "https://chin-it.itch.io/thang-bay-dung-tra-loi"},
+				{"Demo on request", "#contact"},
 			},
 		},
 	},
