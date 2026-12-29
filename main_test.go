@@ -126,9 +126,7 @@ func TestImagesInContentExist(t *testing.T) {
 		shots = append(shots, sc.Shot, Shot{Src: sc.Video.Poster}, Shot{Src: sc.Video.Src}, Shot{Src: sc.Video.Loop}, Shot{Src: sc.Video.FullStill})
 	}
 	for _, p := range site.Projects {
-		if p.Shot != nil {
-			shots = append(shots, *p.Shot)
-		}
+		shots = append(shots, p.Shots...)
 	}
 	for _, shot := range shots {
 		if _, err := staticFS.ReadFile(shot.Src); err != nil {

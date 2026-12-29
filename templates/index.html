@@ -226,8 +226,19 @@
     <h2 id="proj-h" class="section-title">More projects</h2>
     <div class="projects">
       {{range .Projects}}
-      <article class="project{{if .Shot}} has-shot{{end}}">
-        {{with .Shot}}<img class="project-shot" src="{{asset .Src}}" alt="{{.Alt}}" width="{{.Width}}" height="{{.Height}}" loading="lazy" decoding="async">{{end}}
+      <article class="project{{if .Shots}} has-shot{{end}}">
+        {{with .Shots}}
+        <div class="project-shot gallery" data-gallery>
+          <div class="gallery-track" tabindex="0" aria-label="Pictures">{{range .}}
+            <img src="{{asset .Src}}" alt="{{.Alt}}" width="{{.Width}}" height="{{.Height}}" loading="lazy" decoding="async">{{end}}
+          </div>
+          {{if gt (len .) 1}}
+          <button type="button" class="gallery-btn gallery-prev" data-prev aria-label="Previous picture" hidden>‹</button>
+          <button type="button" class="gallery-btn gallery-next" data-next aria-label="Next picture" hidden>›</button>
+          <span class="gallery-count" data-count hidden>1 / {{len .}}</span>
+          {{end}}
+        </div>
+        {{end}}
         <h3>{{.Name}} <span class="tagline">{{.Tagline}}</span></h3>
         <p>{{.Body}}</p>
         <ul class="chips small" aria-label="{{.Name}} tech stack">{{range .Stack}}<li>{{.}}</li>{{end}}</ul>

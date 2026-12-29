@@ -88,7 +88,7 @@ type Project struct {
 	Body    string
 	Stack   []string
 	Links   []Link
-	Shot    *Shot // optional picture at the top of the card
+	Shots   []Shot // optional pictures; more than one makes a swipeable gallery
 }
 
 type Site struct {
@@ -315,8 +315,13 @@ var site = Site{
 		{
 			Name:    "Tháng Bảy Đừng Trả Lời",
 			Tagline: "Folk-horror puzzle game for the web",
-			Shot: &Shot{Src: "static/img/thangbay-hand.jpg", Alt: "A game scene: a fire burning in a dark corridor, with three choices for the player",
-				Width: 960, Height: 474},
+			Shots: []Shot{
+				{Src: "static/img/thangbay-1.jpg", Alt: "A fire burning in a dark corridor, with three choices for the player", Width: 960, Height: 480},
+				{Src: "static/img/thangbay-2.jpg", Alt: "An evening alley in Saigon, with neighbours and children sitting outside", Width: 960, Height: 480},
+				{Src: "static/img/thangbay-3.jpg", Alt: "A dark stairwell at floor 2: your mother's voice, right behind you", Width: 960, Height: 480},
+				{Src: "static/img/thangbay-4.jpg", Alt: "A livestream on a phone loses its connection while the chat keeps talking", Width: 960, Height: 480},
+				{Src: "static/img/thangbay-5.jpg", Alt: "A long-haired figure in the water beside the player: don't look back", Width: 960, Height: 480},
+			},
 			Body: "Five chapters and three endings, in Vietnamese and English, built without a game engine: the art " +
 				"is SVG drawn in code, lit by a WebGL2 renderer, and the sound is synthesised with Web Audio. Frame " +
 				"pacing cut the first room's CPU use from 84% to 29% in Chrome and from 134% to 22% in Safari. 158 " +
