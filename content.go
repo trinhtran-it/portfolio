@@ -45,14 +45,18 @@ type Featured struct {
 	Stack     []string
 }
 
-// Video is a short demo clip. Poster is shown before it plays; the clip loads only when played.
+// Video is a demo told in two parts: a short silent Loop that plays by itself, and the full
+// clip with sound (Src), which loads only when the visitor opens and plays it.
 type Video struct {
-	Src     string
-	Poster  string
-	Caption string
-	Credit  string
-	Width   int
-	Height  int
+	Loop      string
+	LoopAlt   string // what the loop shows, for screen readers and as the still's alt text
+	Src       string
+	Poster    string // first frame of the loop; shown before it plays and when motion is reduced
+	FullStill string // shown on the full clip before it plays
+	FullLabel string
+	Credit    string
+	Width     int
+	Height    int
 }
 
 // Showcase is a featured project told with a video instead of a live link.
@@ -222,11 +226,14 @@ var site = Site{
 			"Vietnamese New Year bingo, where a caller sings a verse before each number. I built a private " +
 			"version for my family: free, with no money or prizes.",
 		Video: Video{
-			Src:     "static/video/lo-to.mp4",
-			Poster:  "static/img/loto-poster.jpg",
-			Caption: "A round on the TV and on phones. Midway through, the server is killed, and the round carries on.",
-			Credit:  "Voice made with Piper and the VAIS-1000 corpus (CC BY 4.0).",
-			Width:   1280, Height: 720,
+			Loop:      "static/video/lo-to-loop.mp4",
+			LoopAlt:   "A verse appears on the TV, then the number 39 lands on the TV and on every phone at once",
+			Src:       "static/video/lo-to.mp4",
+			Poster:    "static/img/loto-poster.jpg",
+			FullStill: "static/img/loto-title.jpg",
+			FullLabel: "Watch the full demo (1:37, with sound)",
+			Credit:    "Voice made with Piper and the VAIS-1000 corpus (CC BY 4.0).",
+			Width:     1280, Height: 720,
 		},
 		Stats: []Stat{
 			{"2.6 s", "longest cut-off when the live server was restarted mid-round"},

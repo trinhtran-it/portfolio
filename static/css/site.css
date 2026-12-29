@@ -226,13 +226,31 @@ h3 { font-size: 18px; font-weight: 650; }
 .showcase .featured-title { margin-bottom: 20px; }
 .showcase-lead { max-width: 62ch; font-size: clamp(17px, 1.6vw, 19px); color: var(--muted); margin: 0 0 40px; }
 .video { margin: 0; }
-.video video {
-  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000;
+.video-frame, .video-full video {
+  display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #000;
   border-radius: var(--radius); border: 1px solid var(--line-strong);
   box-shadow: 0 30px 80px rgba(0, 0, 0, .5), 0 0 60px rgba(251, 113, 133, .1);
 }
+.video-frame video, .video-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.video-still { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .video-loop { display: none !important; }
+  .video-still { display: block !important; }
+}
 .video figcaption { font-size: 14px; color: var(--faint); margin-top: 12px; text-align: center; }
-.video .credit { display: block; font-size: 12.5px; margin-top: 4px; }
+.video-full { margin-top: 18px; text-align: center; }
+.video-full summary {
+  display: inline-flex; align-items: center; gap: 10px; cursor: pointer; list-style: none;
+  padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line-strong);
+  font-weight: 650; font-size: 15px; color: var(--teal-soft); background: var(--surface);
+  transition: border-color .2s ease, background .2s ease;
+}
+.video-full summary::-webkit-details-marker { display: none; }
+.video-full summary::before { content: "▶"; font-size: 11px; }
+.video-full[open] summary::before { content: "▼"; }
+.video-full summary:hover { border-color: var(--teal-soft); background: var(--surface-hover); }
+.video-full video { height: auto; margin-top: 18px; }
+.video-full .credit { font-size: 12.5px; color: var(--faint); margin: 10px 0 0; }
 .shot-phone img { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; }
 .showcase .chips { margin-top: 48px; }
 .showcase-cta { margin: 24px 0 0; }

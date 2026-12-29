@@ -154,10 +154,19 @@
 
     {{with .Video}}
     <figure class="video">
-      <video controls playsinline preload="none" poster="{{asset .Poster}}" width="{{.Width}}" height="{{.Height}}">
-        <source src="{{asset .Src}}" type="video/mp4">
-      </video>
-      <figcaption>{{.Caption}}{{with .Credit}} <span class="credit">{{.}}</span>{{end}}</figcaption>
+      <div class="video-frame">
+        <video class="video-loop" autoplay muted loop playsinline poster="{{asset .Poster}}" width="{{.Width}}" height="{{.Height}}" aria-label="{{.LoopAlt}}">
+          <source src="{{asset .Loop}}" type="video/mp4">
+        </video>
+        <img class="video-still" src="{{asset .Poster}}" alt="{{.LoopAlt}}" width="{{.Width}}" height="{{.Height}}" loading="lazy" decoding="async">
+      </div>
+      <details class="video-full">
+        <summary>{{.FullLabel}}</summary>
+        <video controls playsinline preload="none" poster="{{asset .FullStill}}" width="{{.Width}}" height="{{.Height}}">
+          <source src="{{asset .Src}}" type="video/mp4">
+        </video>
+        {{with .Credit}}<p class="credit">{{.}}</p>{{end}}
+      </details>
     </figure>
     {{end}}
 
