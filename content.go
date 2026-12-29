@@ -45,6 +45,32 @@ type Featured struct {
 	Stack     []string
 }
 
+// Video is a short demo clip. Poster is shown before it plays; the clip loads only when played.
+type Video struct {
+	Src     string
+	Poster  string
+	Caption string
+	Credit  string
+	Width   int
+	Height  int
+}
+
+// Showcase is a featured project told with a video instead of a live link.
+type Showcase struct {
+	ID      string // section anchor
+	Name    string
+	Tagline string
+	Status  string
+	Lead    string
+	Video   Video
+	Stats   []Stat
+	Does    string
+	Points  []Point
+	Shot    Shot
+	Stack   []string
+	CTA     Link
+}
+
 type Job struct {
 	Role    string
 	Period  string
@@ -86,6 +112,7 @@ type Site struct {
 	Profiles      []Link
 	Services      []Service
 	Featured      Featured
+	Showcases     []Showcase
 	Jobs          []Job
 	Earlier       string
 	Projects      []Project
@@ -186,6 +213,48 @@ var site = Site{
 		Stack: []string{"Next.js", "TypeScript", "Claude API (tool use)", "PostgreSQL / PostGIS", "Drizzle",
 			"Redis", "Terraform", "Vercel", "Vitest", "Playwright", "GitHub Actions"},
 	},
+	Showcases: []Showcase{{
+		ID:      "lo-to",
+		Name:    "Lô Tô",
+		Tagline: "a Tết game night on the\u00a0web",
+		Status:  "Finished · Dec 2026 · private family release",
+		Lead: "A TV is the stage, every phone is a ticket, and relatives far away join by link. Lô tô is the " +
+			"Vietnamese New Year bingo, where a caller sings a verse before each number. I built a private " +
+			"version for my family: free, with no money or prizes.",
+		Video: Video{
+			Src:     "static/video/lo-to.mp4",
+			Poster:  "static/img/loto-poster.jpg",
+			Caption: "A round on the TV and on phones. Midway through, the server is killed, and the round carries on.",
+			Credit:  "Voice made with Piper and the VAIS-1000 corpus (CC BY 4.0).",
+			Width:   1280, Height: 720,
+		},
+		Stats: []Stat{
+			{"2.6 s", "longest cut-off when the live server was restarted mid-round"},
+			{"0", "numbers lost or repeated: 500 clients in 50 rooms, 1,769 calls"},
+			{"~550", "automated tests, including real-browser runs"},
+			{"70 KB", "loaded on a first visit, before any audio"},
+		},
+		Does: "Guests join with a link or a QR code, with no account or app. The server draws the numbers and " +
+			"calls them by itself: an original verse is read by a voice, then the number appears on every screen " +
+			"at once. Players call “Kinh!” when a row is full, the server checks the row, and more than one player " +
+			"can win. In Vietnamese and English, and easy for grandparents.",
+		Points: []Point{
+			{"A round survives anything.", "Each call is saved before it is sent, and every event is numbered. " +
+				"A phone that missed one notices the gap and asks for the whole state. On the real site, a forced " +
+				"restart cut players off for at most 2.6 seconds, and nothing was lost."},
+			{"On time, without an always-on server.", "Each room is a Cloudflare Durable Object with its own " +
+				"SQLite database. An alarm wakes it for each call, and it sleeps in between. Alarms can run twice " +
+				"or late, so the time of the next call is saved together with each call."},
+			{"Nobody has to trust the server.", "Every player gets a fingerprint of the draw order before the " +
+				"first number, and can check it after the round."},
+			{"Light.", "A first visit loads about 70 KB before any audio."},
+		},
+		Shot: Shot{"static/img/loto-phone.jpg", "A player's ticket on a phone, with the KINH button lit up",
+			"Every phone is a ticket", 540, 1169},
+		Stack: []string{"TypeScript", "Preact", "Cloudflare Workers", "Durable Objects", "SQLite", "Web Audio",
+			"Vitest", "Playwright"},
+		CTA: Link{"The game is private. Ask me for a live demo", "#contact"},
+	}},
 	Jobs: []Job{
 		{
 			Role:   "Founding engineer, C2C booking platform for the Japanese market",

@@ -34,6 +34,7 @@
     <a class="brand" href="#top">{{.Name}}</a>
     <nav aria-label="Sections">
       <a href="#ask-mai">Ask Mai</a>
+      <a href="#lo-to">Lô Tô</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
@@ -140,6 +141,53 @@
     <ul class="chips" aria-label="Ask Mai tech stack">
       {{range .Stack}}<li>{{.}}</li>{{end}}
     </ul>
+  </div>
+</section>
+{{end}}
+
+{{range .Showcases}}
+<section class="section featured showcase" id="{{.ID}}" aria-labelledby="{{.ID}}-h">
+  <div class="wrap">
+    <p class="kicker">Featured project · {{.Status}}</p>
+    <h2 id="{{.ID}}-h" class="featured-title">{{.Name}}: {{.Tagline}}</h2>
+    <p class="showcase-lead">{{.Lead}}</p>
+
+    {{with .Video}}
+    <figure class="video">
+      <video controls playsinline preload="none" poster="{{asset .Poster}}" width="{{.Width}}" height="{{.Height}}">
+        <source src="{{asset .Src}}" type="video/mp4">
+      </video>
+      <figcaption>{{.Caption}}{{with .Credit}} <span class="credit">{{.}}</span>{{end}}</figcaption>
+    </figure>
+    {{end}}
+
+    <dl class="stats">
+      {{range .Stats}}
+      <div class="stat"><dt>{{.Label}}</dt><dd>{{.Value}}</dd></div>
+      {{end}}
+    </dl>
+
+    <div class="featured-grid featured-grid-rev">
+      <div class="featured-text">
+        <h3>What it does</h3>
+        <p>{{.Does}}</p>
+        <h3>What was hard</h3>
+        <ul class="points">
+          {{range .Points}}<li><strong>{{.Lead}}</strong> {{.Body}}</li>{{end}}
+        </ul>
+      </div>
+      {{with .Shot}}
+      <figure class="shot shot-phone">
+        <img src="{{asset .Src}}" alt="{{.Alt}}" width="{{.Width}}" height="{{.Height}}" loading="lazy" decoding="async">
+        <figcaption>{{.Caption}}</figcaption>
+      </figure>
+      {{end}}
+    </div>
+
+    <ul class="chips" aria-label="{{.Name}} tech stack">
+      {{range .Stack}}<li>{{.}}</li>{{end}}
+    </ul>
+    {{with .CTA}}<p class="showcase-cta"><a class="textlink" href="{{.URL}}">{{.Label}} <span aria-hidden="true">→</span></a></p>{{end}}
   </div>
 </section>
 {{end}}

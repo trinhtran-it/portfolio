@@ -218,6 +218,25 @@ h3 { font-size: 18px; font-weight: 650; }
   .shot { max-width: 420px; }
 }
 
+/* Showcase: a featured project told with a video */
+.showcase::before {
+  left: -300px; right: auto;
+  background: radial-gradient(closest-side, rgba(251, 113, 133, .13), transparent);
+}
+.showcase .featured-title { margin-bottom: 20px; }
+.showcase-lead { max-width: 62ch; font-size: clamp(17px, 1.6vw, 19px); color: var(--muted); margin: 0 0 40px; }
+.video { margin: 0; }
+.video video {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000;
+  border-radius: var(--radius); border: 1px solid var(--line-strong);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .5), 0 0 60px rgba(251, 113, 133, .1);
+}
+.video figcaption { font-size: 14px; color: var(--faint); margin-top: 12px; text-align: center; }
+.video .credit { display: block; font-size: 12.5px; margin-top: 4px; }
+.shot-phone img { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; }
+.showcase .chips { margin-top: 48px; }
+.showcase-cta { margin: 24px 0 0; }
+
 .shot { margin: 0; }
 .shot img {
   border-radius: var(--radius); border: 1px solid var(--line-strong);

@@ -31,7 +31,7 @@ func TestHomePage(t *testing.T) {
 		t.Fatalf("status %d", rec.Code)
 	}
 	body := rec.Body.String()
-	for _, want := range []string{site.Name, site.HeadlineGlow, "Ask Mai", "98%", "slotd", "oss-pulse", "Tháng Bảy Đừng Trả Lời", `href="#contact" rel="noopener">Demo on request`} {
+	for _, want := range []string{site.Name, site.HeadlineGlow, "Ask Mai", "98%", "slotd", "oss-pulse", "Lô Tô", "static/video/lo-to.mp4?v=", "Tháng Bảy Đừng Trả Lời", `href="#contact" rel="noopener">Demo on request`} {
 		if !strings.Contains(body, want) {
 			t.Errorf("page is missing %q", want)
 		}
@@ -122,6 +122,9 @@ func TestStaticAndUnknownPaths(t *testing.T) {
 
 func TestImagesInContentExist(t *testing.T) {
 	shots := append([]Shot{site.HeroShot}, site.Featured.Shots...)
+	for _, sc := range site.Showcases {
+		shots = append(shots, sc.Shot, Shot{Src: sc.Video.Poster}, Shot{Src: sc.Video.Src})
+	}
 	for _, p := range site.Projects {
 		if p.Shot != nil {
 			shots = append(shots, *p.Shot)
