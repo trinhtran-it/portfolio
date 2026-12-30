@@ -356,9 +356,10 @@ var site = Site{
 				{Src: "static/img/thangbay-4.jpg", Alt: "A livestream on a phone loses its connection while the chat keeps talking", Width: 960, Height: 480},
 			},
 			Body: "Five chapters and three endings, in Vietnamese and English, built without a game engine: the art " +
-				"is SVG drawn in code, lit by a WebGL2 renderer, and the sound is synthesised with Web Audio. Frame " +
-				"pacing cut the first room's CPU use from 84% to 29% in Chrome and from 134% to 22% in Safari. 158 " +
-				"unit tests, plus end-to-end runs that play all five chapters.",
+				"is SVG drawn in code, lit by a WebGL2 renderer, and the sound effects are synthesised with Web Audio. " +
+				"The Vietnamese voices are AI-generated recordings. Frame pacing cut the first room's CPU use from 84% " +
+				"to 29% in Chrome and from 134% to 22% in Safari. 210 unit tests, plus end-to-end runs that play all " +
+				"five chapters.",
 			Stack: []string{"TypeScript", "Vite", "SVG", "WebGL2", "Web Audio", "Vitest", "Playwright"},
 			Clip: &Clip{ID: "seventh-month-clip", Src: "static/video/seventhmonth.mp4", Still: "static/img/thangbay-3.jpg",
 				Label: "Watch a scene (0:27)", Width: 1280, Height: 720},
