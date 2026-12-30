@@ -31,7 +31,7 @@ func TestHomePage(t *testing.T) {
 		t.Fatalf("status %d", rec.Code)
 	}
 	body := rec.Body.String()
-	for _, want := range []string{site.Name, site.HeadlineGlow, "Ask Mai", "98%", "slotd", "oss-pulse", "Lô Tô", "static/video/lo-to.mp4?v=", "static/video/lo-to-loop.mp4?v=", "autoplay muted loop playsinline", `<dialog id="lo-to-demo"`, "static/js/site.js?v=", "Tháng Bảy Đừng Trả Lời", `href="#contact" rel="noopener">Demo on request`} {
+	for _, want := range []string{site.Name, site.HeadlineGlow, "Ask Mai", "98%", "slotd", "oss-pulse", "Lô Tô", "static/video/lo-to.mp4?v=", "static/video/lo-to-loop.mp4?v=", "autoplay muted loop playsinline", `<dialog id="lo-to-demo"`, "static/js/site.js?v=", `id="games"`, "Ghost Market", "Tháng Bảy Đừng Trả Lời", `href="#contact" rel="noopener">Demo on request`} {
 		if !strings.Contains(body, want) {
 			t.Errorf("page is missing %q", want)
 		}
@@ -125,7 +125,7 @@ func TestImagesInContentExist(t *testing.T) {
 	for _, sc := range site.Showcases {
 		shots = append(shots, sc.Shot, Shot{Src: sc.Video.Poster}, Shot{Src: sc.Video.Src}, Shot{Src: sc.Video.Loop}, Shot{Src: sc.Video.FullStill})
 	}
-	for _, p := range site.Projects {
+	for _, p := range append(append([]Project{}, site.Projects...), site.Games...) {
 		shots = append(shots, p.Shots...)
 	}
 	for _, shot := range shots {

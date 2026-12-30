@@ -323,6 +323,8 @@ h3 { font-size: 18px; font-weight: 650; }
 .earlier strong { color: var(--ink); }
 
 /* Projects */
+.section-title:has(+ .section-note) { margin-bottom: 12px; }
+.section-note { margin: 0 0 28px; color: var(--muted); }
 .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 @media (max-width: 700px) { .projects { grid-template-columns: 1fr; } }
 .project {
@@ -345,6 +347,8 @@ h3 { font-size: 18px; font-weight: 650; }
 }
 .gallery-track::-webkit-scrollbar { display: none; }
 .gallery-track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; }
+/* Keep the whispered lines, on the right of these pictures, inside the crop */
+.gallery-track img[src*="ghostmarket"] { object-position: 75% 50%; }
 .gallery-btn {
   position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%;
   display: grid; place-items: center; cursor: pointer; font-size: 26px; line-height: 1; padding: 0 0 3px;

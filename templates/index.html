@@ -37,6 +37,7 @@
       <a href="#lo-to">Lô Tô</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
+      <a href="#games">Games</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -226,28 +227,25 @@
     <h2 id="proj-h" class="section-title">More projects</h2>
     <div class="projects">
       {{range .Projects}}
-      <article class="project{{if .Shots}} has-shot{{end}}">
-        {{with .Shots}}
-        <div class="project-shot gallery" data-gallery>
-          <div class="gallery-track" tabindex="0" aria-label="Pictures">{{range .}}
-            <img src="{{asset .Src}}" alt="{{.Alt}}" width="{{.Width}}" height="{{.Height}}" loading="lazy" decoding="async">{{end}}
-          </div>
-          {{if gt (len .) 1}}
-          <button type="button" class="gallery-btn gallery-prev" data-prev aria-label="Previous picture" hidden>‹</button>
-          <button type="button" class="gallery-btn gallery-next" data-next aria-label="Next picture" hidden>›</button>
-          <span class="gallery-count" data-count hidden>1 / {{len .}}</span>
-          {{end}}
-        </div>
-        {{end}}
-        <h3>{{.Name}} <span class="tagline">{{.Tagline}}</span></h3>
-        <p>{{.Body}}</p>
-        <ul class="chips small" aria-label="{{.Name}} tech stack">{{range .Stack}}<li>{{.}}</li>{{end}}</ul>
-        <p class="project-links">{{range .Links}}{{if .URL}}<a class="textlink" href="{{.URL}}" rel="noopener">{{.Label}} <span aria-hidden="true">→</span></a>{{end}}{{end}}</p>
-      </article>
+      {{template "project" .}}
       {{end}}
     </div>
   </div>
 </section>
+
+{{if .Games}}
+<section class="section" id="games" aria-labelledby="games-h">
+  <div class="wrap">
+    <h2 id="games-h" class="section-title">Games</h2>
+    <p class="section-note">Story games I make in my own time. For the multiplayer one, see <a class="textlink" href="#lo-to">Lô Tô</a> above.</p>
+    <div class="projects">
+      {{range .Games}}
+      {{template "project" .}}
+      {{end}}
+    </div>
+  </div>
+</section>
+{{end}}
 
 <section class="section" aria-labelledby="how-h">
   <div class="wrap narrow">
@@ -271,8 +269,27 @@
 </main>
 
 <footer class="footer">
-  <div class="wrap">© {{year}} {{.Name}} · Built in Go, no JavaScript</div>
+  <div class="wrap">© {{year}} {{.Name}} · Built in Go</div>
 </footer>
 <script src="{{asset "static/js/site.js"}}" defer></script>
 </body>
 </html>
+
+{{define "project"}}<article class="project{{if .Shots}} has-shot{{end}}">
+  {{with .Shots}}
+  <div class="project-shot gallery" data-gallery>
+    <div class="gallery-track" tabindex="0" aria-label="Pictures">{{range .}}
+      <img src="{{asset .Src}}" alt="{{.Alt}}" width="{{.Width}}" height="{{.Height}}" loading="lazy" decoding="async">{{end}}
+    </div>
+    {{if gt (len .) 1}}
+    <button type="button" class="gallery-btn gallery-prev" data-prev aria-label="Previous picture" hidden>‹</button>
+    <button type="button" class="gallery-btn gallery-next" data-next aria-label="Next picture" hidden>›</button>
+    <span class="gallery-count" data-count hidden>1 / {{len .}}</span>
+    {{end}}
+  </div>
+  {{end}}
+  <h3>{{.Name}} <span class="tagline">{{.Tagline}}</span></h3>
+  <p>{{.Body}}</p>
+  <ul class="chips small" aria-label="{{.Name}} tech stack">{{range .Stack}}<li>{{.}}</li>{{end}}</ul>
+  <p class="project-links">{{range .Links}}{{if .URL}}<a class="textlink" href="{{.URL}}" rel="noopener">{{.Label}} <span aria-hidden="true">→</span></a>{{end}}{{end}}</p>
+</article>{{end}}

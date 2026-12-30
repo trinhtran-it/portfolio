@@ -120,6 +120,7 @@ type Site struct {
 	Jobs          []Job
 	Earlier       string
 	Projects      []Project
+	Games         []Project
 	HowIWork      []string
 	ContactLine   string
 }
@@ -310,6 +311,26 @@ var site = Site{
 			Links: []Link{
 				{"Code on GitHub", "https://github.com/trinhtran-it/oss-pulse"},
 				{"Live dashboard", "https://datastudio.google.com/reporting/b792d5da-dff2-41cb-b080-cb675a64c5ca"},
+			},
+		},
+	},
+	Games: []Project{
+		{
+			Name:    "Ghost Market (Chợ Âm Dương)",
+			Tagline: "Horror story game for the web",
+			Shots: []Shot{
+				{Src: "static/img/ghostmarket-1.jpg", Alt: "The market gate at midnight, drawn like a woodblock print: an old man at his table, red lanterns, and long-haired figures walking in", Width: 960, Height: 540},
+				{Src: "static/img/ghostmarket-2.jpg", Alt: "A rice stall with ghostly customers; a whisper says: whoever tastes it stays to wash the bowls", Width: 960, Height: 540},
+				{Src: "static/img/ghostmarket-3.jpg", Alt: "A stall of paper offerings: a paper house with a padlocked door, paper animals and a telephone", Width: 960, Height: 540},
+				{Src: "static/img/ghostmarket-4.jpg", Alt: "A mirror seller beside five mirrors, with three choices for the player", Width: 960, Height: 540},
+			},
+			Body: "You walk alive into a midnight market where every price is said twice, and the whispered one is " +
+				"real. Five endings, in Vietnamese and English, with Vietnamese voices. Built without a game engine: " +
+				"the scenes are drawn in code, in the style of Đông Hồ woodblock prints. 48 unit tests, plus " +
+				"end-to-end runs that play ten whole nights. Made with Claude; the voices are synthesised.",
+			Stack: []string{"TypeScript", "Vite", "SVG", "Web Audio", "Vitest", "Playwright"},
+			Links: []Link{
+				{"Demo on request", "#contact"},
 			},
 		},
 		{

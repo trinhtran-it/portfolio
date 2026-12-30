@@ -1,6 +1,6 @@
 # portfolio
 
-One-page portfolio site in Go, standard library only, no JavaScript.
+One-page portfolio site in Go, standard library only, with a small script for the gallery and video popup.
 
 - All text is in `content.go`. Empty URLs hide their link or button.
 - Page layout: `templates/index.html`. Styles: `static/css/site.css` (light and dark).
