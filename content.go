@@ -334,7 +334,7 @@ var site = Site{
 			},
 		},
 		{
-			Name:    "Tháng Bảy Đừng Trả Lời",
+			Name:    "Seventh Month: Don't Answer (Tháng Bảy Đừng Trả Lời)",
 			Tagline: "Folk-horror puzzle game for the web",
 			Shots: []Shot{
 				{Src: "static/img/thangbay-2.jpg", Alt: "An evening alley in Saigon, with neighbours and children sitting outside", Width: 960, Height: 480},
