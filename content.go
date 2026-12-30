@@ -82,6 +82,16 @@ type Job struct {
 	Points  []Point
 }
 
+// Clip is a short video of a project, shown in a popup.
+type Clip struct {
+	ID     string // the popup's id
+	Src    string
+	Still  string // shown before it plays
+	Label  string
+	Width  int
+	Height int
+}
+
 type Project struct {
 	Name    string
 	Tagline string
@@ -89,6 +99,7 @@ type Project struct {
 	Stack   []string
 	Links   []Link
 	Shots   []Shot // optional pictures; more than one makes a swipeable gallery
+	Clip    *Clip  // optional video, opened in a popup
 }
 
 type Site struct {
@@ -329,6 +340,8 @@ var site = Site{
 				"the scenes are drawn in code, in the style of Đông Hồ woodblock prints. 48 unit tests, plus " +
 				"end-to-end runs that play ten whole nights. Made with Claude; the voices are synthesised.",
 			Stack: []string{"TypeScript", "Vite", "SVG", "Web Audio", "Vitest", "Playwright"},
+			Clip: &Clip{ID: "ghost-market-clip", Src: "static/video/ghostmarket.mp4", Still: "static/img/ghostmarket-2.jpg",
+				Label: "Watch a scene (0:27)", Width: 1280, Height: 720},
 			Links: []Link{
 				{"Demo on request", "#contact"},
 			},
@@ -347,6 +360,8 @@ var site = Site{
 				"pacing cut the first room's CPU use from 84% to 29% in Chrome and from 134% to 22% in Safari. 158 " +
 				"unit tests, plus end-to-end runs that play all five chapters.",
 			Stack: []string{"TypeScript", "Vite", "SVG", "WebGL2", "Web Audio", "Vitest", "Playwright"},
+			Clip: &Clip{ID: "seventh-month-clip", Src: "static/video/seventhmonth.mp4", Still: "static/img/thangbay-3.jpg",
+				Label: "Watch a scene (0:27)", Width: 1280, Height: 720},
 			Links: []Link{
 				{"Demo on request", "#contact"},
 			},

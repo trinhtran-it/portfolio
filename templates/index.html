@@ -291,5 +291,13 @@
   <h3>{{.Name}} <span class="tagline">{{.Tagline}}</span></h3>
   <p>{{.Body}}</p>
   <ul class="chips small" aria-label="{{.Name}} tech stack">{{range .Stack}}<li>{{.}}</li>{{end}}</ul>
-  <p class="project-links">{{range .Links}}{{if .URL}}<a class="textlink" href="{{.URL}}" rel="noopener">{{.Label}} <span aria-hidden="true">→</span></a>{{end}}{{end}}</p>
-</article>{{end}}
+  <p class="project-links">{{with .Clip}}<a class="video-open" href="{{asset .Src}}" data-dialog="{{.ID}}">{{.Label}}</a>{{end}}{{range .Links}}{{if .URL}}<a class="textlink" href="{{.URL}}" rel="noopener">{{.Label}} <span aria-hidden="true">→</span></a>{{end}}{{end}}</p>
+</article>
+{{with .Clip}}
+<dialog id="{{.ID}}" class="lightbox" aria-label="{{$.Name}}: {{.Label}}">
+  <button type="button" class="lightbox-close" data-close aria-label="Close">×</button>
+  <video controls playsinline preload="none" poster="{{asset .Still}}" width="{{.Width}}" height="{{.Height}}">
+    <source src="{{asset .Src}}" type="video/mp4">
+  </video>
+</dialog>
+{{end}}{{end}}

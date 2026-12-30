@@ -31,7 +31,7 @@ func TestHomePage(t *testing.T) {
 		t.Fatalf("status %d", rec.Code)
 	}
 	body := rec.Body.String()
-	for _, want := range []string{site.Name, site.HeadlineGlow, "Ask Mai", "98%", "slotd", "oss-pulse", "Lô Tô", "static/video/lo-to.mp4?v=", "static/video/lo-to-loop.mp4?v=", "autoplay muted loop playsinline", `<dialog id="lo-to-demo"`, "static/js/site.js?v=", `id="games"`, "Ghost Market", "Tháng Bảy Đừng Trả Lời", `href="#contact" rel="noopener">Demo on request`} {
+	for _, want := range []string{site.Name, site.HeadlineGlow, "Ask Mai", "98%", "slotd", "oss-pulse", "Lô Tô", "static/video/lo-to.mp4?v=", "static/video/lo-to-loop.mp4?v=", "autoplay muted loop playsinline", `<dialog id="lo-to-demo"`, "static/js/site.js?v=", `id="games"`, `data-dialog="ghost-market-clip"`, `<dialog id="ghost-market-clip"`, "static/video/ghostmarket.mp4?v=", `data-dialog="seventh-month-clip"`, `<dialog id="seventh-month-clip"`, "static/video/seventhmonth.mp4?v=", "Ghost Market", "Tháng Bảy Đừng Trả Lời", `href="#contact" rel="noopener">Demo on request`} {
 		if !strings.Contains(body, want) {
 			t.Errorf("page is missing %q", want)
 		}
@@ -127,6 +127,9 @@ func TestImagesInContentExist(t *testing.T) {
 	}
 	for _, p := range append(append([]Project{}, site.Projects...), site.Games...) {
 		shots = append(shots, p.Shots...)
+		if p.Clip != nil {
+			shots = append(shots, Shot{Src: p.Clip.Src}, Shot{Src: p.Clip.Still})
+		}
 	}
 	for _, shot := range shots {
 		if _, err := staticFS.ReadFile(shot.Src); err != nil {
